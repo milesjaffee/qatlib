@@ -468,6 +468,7 @@ int main(int argc, char *argv[])
     }
     if (numInst_g > 0)
     {
+        PRINT("number of crypto instances: %d\n", numInst_g);
         /* use single instance for latency and COO */
         if (singleInstRequired_g)
         {

@@ -6,6 +6,7 @@
 
 #include "cpa_sample_utils.h"
 #include "icp_sal_user.h"
+#include <time.h>
 
 extern CpaStatus mySample(void);
 
@@ -37,7 +38,13 @@ int main(int argc, const char **argv)
         return (int)stat;
     }
 
+    clock_t start = clock();
     stat = mySample();
+    clock_t end = clock();
+
+    double cpu_time_used = ((double) (end - start)) / CLOCKS_PER_SEC;
+    PRINT_DBG("Done in: %f\n sec",cpu_time_used );
+
     if (CPA_STATUS_SUCCESS != stat)
     {
         PRINT_ERR("\nMy Test Sample Code App failed\n");
